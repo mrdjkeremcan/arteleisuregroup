@@ -42,6 +42,7 @@ function Gate({ fontsLoaded }: { fontsLoaded: boolean }) {
         <Stack.Screen name="register" options={{ presentation: 'modal' }} />
         <Stack.Screen name="profile" />
         <Stack.Screen name="team" />
+        <Stack.Screen name="privacy" />
         <Stack.Screen name="animator/[id]" />
         <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="poster/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />

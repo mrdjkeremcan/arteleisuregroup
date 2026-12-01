@@ -93,4 +93,6 @@ export type AnimatorDraft = {
   languages: string;
   bio: string;
   photoUri?: string;
+  /** Profil ve fotoğrafın misafirlere gösterilmesine açık rıza (KVKK m.5/1, GDPR m.6/1-a) */
+  consent: boolean;
 };

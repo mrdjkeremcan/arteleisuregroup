@@ -1,5 +1,7 @@
 // Sunucu görevleri (Firebase Cloud Functions, Node 22)
-//  1) cleanupGuests     — her gece 03:00: çıkış tarihi geçen misafir profillerini siler, oda boşa çıkar
+//  1) cleanupGuests     — her gece 03:00: çıkış tarihi geçen misafir profillerini siler, oda boşa çıkar;
+//                          Gizlilik ve KVKK metnindeki saklama sürelerini uygular (hikâye 24 saat,
+//                          paylaşım/duyuru 12 ay, onaylanmayan animatör talebi 30 gün)
 //  2) pushAnnouncement  — otel duyurusu eklenince o oteldeki tüm telefonlara anlık bildirim
 //  3) onAnimatorRequest — animatör doğru personel koduyla kayıt olursa otomatik ekibe ekler
 import { initializeApp } from 'firebase-admin/app';
@@ -21,8 +23,26 @@ export const cleanupGuests = onSchedule(
       writer.delete(g.ref);
       writer.delete(db.collection('devices').doc(g.id));
     }
+
+    // Saklama süreleri (src/legal metinleriyle aynı)
+    const now = Date.now();
+    const DAY = 24 * 60 * 60 * 1000;
+    const yearAgo = Timestamp.fromMillis(now - 365 * DAY);
+    let removed = 0;
+    const hotels = await db.collection('hotels').get();
+    for (const h of hotels.docs) {
+      const [stories, posts, news] = await Promise.all([
+        h.ref.collection('stories').where('expiresAt', '<', Timestamp.now()).get(),
+        h.ref.collection('posts').where('createdAt', '<', yearAgo).get(),
+        h.ref.collection('announcements').where('createdAt', '<', yearAgo).get(),
+      ]);
+      for (const d of [...stories.docs, ...posts.docs, ...news.docs]) { writer.delete(d.ref); removed++; }
+    }
+    const oldRequests = await db.collection('animatorRequests').where('createdAt', '<', Timestamp.fromMillis(now - 30 * DAY)).get();
+    for (const d of oldRequests.docs) { writer.delete(d.ref); removed++; }
+
     await writer.close();
-    logger.info(`Silinen misafir profili: ${expired.size}`);
+    logger.info(`Silinen misafir profili: ${expired.size}, süresi dolan diğer kayıt: ${removed}`);
   },
 );
 
@@ -57,6 +77,11 @@ export const onAnimatorRequest = onDocumentCreated(
     if (!req?.hotelId) return;
     const settings = await db.doc(`hotels/${req.hotelId}/private/settings`).get();
     const code = settings.get('staffCode') as string | undefined;
+    // Açık rıza yoksa profil misafirlere gösterilmez (KVKK m.5/1, GDPR m.6/1-a).
+    if (req.consent !== true) {
+      logger.info(`Animatör isteğinde açık rıza yok: ${event.params.uid}`);
+      return;
+    }
     if (!code || String(req.staffCode).trim().toUpperCase() !== code.trim().toUpperCase()) {
       logger.info(`Animatör isteği onay bekliyor: ${event.params.uid}`);
       return; // otel yöneticisi panelden elle onaylar
@@ -67,6 +92,8 @@ export const onAnimatorRequest = onDocumentCreated(
       languages: req.languages ?? [],
       specialties: req.specialties ?? [],
       bio: req.bio ?? '',
+      consent: true,
+      consentAt: req.consentAt ?? FieldValue.serverTimestamp(),
       active: true,
       createdAt: FieldValue.serverTimestamp(),
     });

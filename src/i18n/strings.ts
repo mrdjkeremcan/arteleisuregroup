@@ -140,6 +140,10 @@ const tr = {
   done: 'Tamam',
   webNotifNote: 'Bildirimler iOS ve Android uygulamasında gelir. Web sürümünde hatırlatmalarınız listenizde saklanır.',
   webReminderHint: 'Zile dokunun, aktivite hatırlatma listenize eklensin.',
+  privacyNotice: 'Profil oluşturduğunuzda verileriniz Gizlilik ve KVKK Aydınlatma Metni’nde anlatıldığı şekilde işlenir.',
+  readPrivacy: 'Gizlilik ve KVKK metnini oku',
+  animatorConsent: 'Fotoğrafımın ve profil bilgilerimin bu otelin misafirlerine gösterilmesine açık rıza veriyorum. Rızamı istediğim zaman geri alabilirim.',
+  consentRequired: 'Profilinizin misafirlere gösterilebilmesi için açık rıza kutusunu işaretleyin.',
 };
 
 export type StringKey = keyof typeof tr;
@@ -185,6 +189,7 @@ const en: Dict = {
   chooseHotel: 'Choose your hotel', showProgram: 'Show program',
   close: 'Close', back: 'Back', previous: 'Previous', next: 'Next', cancel: 'Cancel', justNow: 'Just now', minutesAgo: '{n} min ago', hoursAgo: '{n} h ago', yesterday: 'Yesterday', daysAgo: '{n} days ago', likesA11y: 'Likes', noPosts: 'No posts yet.', done: 'Done',
   webNotifNote: 'Notifications arrive in the iOS and Android app. On the web, your reminders are kept in your list.', webReminderHint: 'Tap the bell to add the activity to your reminders.',
+  privacyNotice: 'When you create a profile, your data is processed as described in the Privacy Policy and Personal Data Notice.', readPrivacy: 'Read the privacy policy', animatorConsent: 'I give my explicit consent for my photo and profile details to be shown to this hotel’s guests. I can withdraw my consent at any time.', consentRequired: 'Tick the consent box so your profile can be shown to guests.',
 };
 
 const bg: Dict = {
@@ -227,6 +232,7 @@ const bg: Dict = {
   chooseHotel: 'Изберете хотел', showProgram: 'Покажи програмата',
   close: 'Затвори', back: 'Назад', previous: 'Предишна', next: 'Следваща', cancel: 'Отказ', justNow: 'Току-що', minutesAgo: 'преди {n} мин', hoursAgo: 'преди {n} ч', yesterday: 'Вчера', daysAgo: 'преди {n} дни', likesA11y: 'Харесвания', noPosts: 'Все още няма публикации.', done: 'Готово',
   webNotifNote: 'Известията идват в приложението за iOS и Android. В уеб версията напомнянията се пазят в списъка ви.', webReminderHint: 'Докоснете звънчето, за да добавите активността към напомнянията си.',
+  privacyNotice: 'Когато създадете профил, данните ви се обработват, както е описано в Политиката за поверителност.', readPrivacy: 'Прочетете политиката за поверителност', animatorConsent: 'Давам изричното си съгласие снимката и данните от профила ми да бъдат показвани на гостите на хотела. Мога да оттегля съгласието си по всяко време.', consentRequired: 'Отбележете полето за съгласие, за да може профилът ви да се показва на гостите.',
 };
 
 const ru: Dict = {
@@ -269,6 +275,7 @@ const ru: Dict = {
   chooseHotel: 'Выберите отель', showProgram: 'Показать программу',
   close: 'Закрыть', back: 'Назад', previous: 'Предыдущая', next: 'Следующая', cancel: 'Отмена', justNow: 'Только что', minutesAgo: '{n} мин назад', hoursAgo: '{n} ч назад', yesterday: 'Вчера', daysAgo: '{n} дн. назад', likesA11y: 'Отметки «нравится»', noPosts: 'Публикаций пока нет.', done: 'Готово',
   webNotifNote: 'Уведомления приходят в приложении для iOS и Android. В веб-версии напоминания сохраняются в вашем списке.', webReminderHint: 'Нажмите на колокольчик, чтобы добавить активность в напоминания.',
+  privacyNotice: 'При создании профиля ваши данные обрабатываются в соответствии с Политикой конфиденциальности.', readPrivacy: 'Прочитать политику конфиденциальности', animatorConsent: 'Я даю явное согласие на показ моего фото и данных профиля гостям этого отеля. Я могу отозвать согласие в любое время.', consentRequired: 'Отметьте согласие, чтобы ваш профиль мог показываться гостям.',
 };
 
 const pl: Dict = {
@@ -311,6 +318,7 @@ const pl: Dict = {
   chooseHotel: 'Wybierz hotel', showProgram: 'Pokaż program',
   close: 'Zamknij', back: 'Wstecz', previous: 'Poprzednia', next: 'Następna', cancel: 'Anuluj', justNow: 'Przed chwilą', minutesAgo: '{n} min temu', hoursAgo: '{n} godz. temu', yesterday: 'Wczoraj', daysAgo: '{n} dni temu', likesA11y: 'Polubienia', noPosts: 'Brak postów.', done: 'Gotowe',
   webNotifNote: 'Powiadomienia przychodzą w aplikacji na iOS i Androida. W wersji przeglądarkowej przypomnienia są zapisywane na liście.', webReminderHint: 'Dotknij dzwonka, aby dodać zajęcia do przypomnień.',
+  privacyNotice: 'Po utworzeniu profilu Twoje dane są przetwarzane zgodnie z Polityką prywatności.', readPrivacy: 'Przeczytaj politykę prywatności', animatorConsent: 'Wyrażam wyraźną zgodę na pokazywanie mojego zdjęcia i danych profilu gościom tego hotelu. Mogę wycofać zgodę w każdej chwili.', consentRequired: 'Zaznacz zgodę, aby Twój profil mógł być pokazywany gościom.',
 };
 
 const de: Dict = {
@@ -353,6 +361,7 @@ const de: Dict = {
   chooseHotel: 'Hotel wählen', showProgram: 'Programm anzeigen',
   close: 'Schließen', back: 'Zurück', previous: 'Zurück', next: 'Weiter', cancel: 'Abbrechen', justNow: 'Gerade eben', minutesAgo: 'vor {n} Min.', hoursAgo: 'vor {n} Std.', yesterday: 'Gestern', daysAgo: 'vor {n} Tagen', likesA11y: 'Likes', noPosts: 'Noch keine Beiträge.', done: 'Fertig',
   webNotifNote: 'Mitteilungen kommen in der iOS- und Android-App. In der Web-Version werden Ihre Erinnerungen in Ihrer Liste gespeichert.', webReminderHint: 'Tippen Sie auf die Glocke, um die Aktivität zu Ihren Erinnerungen hinzuzufügen.',
+  privacyNotice: 'Wenn Sie ein Profil erstellen, werden Ihre Daten wie in der Datenschutzerklärung beschrieben verarbeitet.', readPrivacy: 'Datenschutzerklärung lesen', animatorConsent: 'Ich willige ausdrücklich ein, dass mein Foto und meine Profilangaben den Gästen dieses Hotels angezeigt werden. Ich kann die Einwilligung jederzeit widerrufen.', consentRequired: 'Setzen Sie das Häkchen bei der Einwilligung, damit Ihr Profil Gästen angezeigt werden kann.',
 };
 
 const sv: Dict = {
@@ -395,6 +404,7 @@ const sv: Dict = {
   chooseHotel: 'Välj hotell', showProgram: 'Visa program',
   close: 'Stäng', back: 'Tillbaka', previous: 'Föregående', next: 'Nästa', cancel: 'Avbryt', justNow: 'Nyss', minutesAgo: 'för {n} min sedan', hoursAgo: 'för {n} tim sedan', yesterday: 'Igår', daysAgo: 'för {n} dagar sedan', likesA11y: 'Gillningar', noPosts: 'Inga inlägg än.', done: 'Klar',
   webNotifNote: 'Aviseringar kommer i appen för iOS och Android. På webben sparas dina påminnelser i din lista.', webReminderHint: 'Tryck på klockan för att lägga till aktiviteten i dina påminnelser.',
+  privacyNotice: 'När du skapar en profil behandlas dina uppgifter enligt integritetspolicyn.', readPrivacy: 'Läs integritetspolicyn', animatorConsent: 'Jag ger mitt uttryckliga samtycke till att mitt foto och mina profiluppgifter visas för hotellets gäster. Jag kan när som helst återkalla samtycket.', consentRequired: 'Kryssa i samtycket så att din profil kan visas för gästerna.',
 };
 
 export const STRINGS: Record<Lang, Dict> = { tr, en, bg, ru, pl, de, sv };

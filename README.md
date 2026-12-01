@@ -50,6 +50,25 @@ alanlarına tek bir metin ya da dillere göre metin yazılabilir:
 
 Eksik dil için sırasıyla İngilizce, Türkçe ve ilk bulunan metin gösterilir. Uygulama hiçbir zaman boş başlık göstermez.
 
+## Gizlilik ve KVKK
+
+- Metin: **Gizlilik Politikası ve KVKK Aydınlatma Metni** (KVKK m.10 + GDPR), 7 dilde — `src/legal/`. Türkçe metin esastır.
+- Uygulamada: Ayarlar › Gizlilik ve KVKK. Web'de: `https://mrdjkeremcan.github.io/arteleisuregroup/privacy`
+  (App Store ve Google Play'in istediği gizlilik politikası adresi olarak bu kullanılır).
+- **Şirket bilgileri** `src/legal/company.ts` dosyasında köşeli parantezli yer tutuculardır: ticari unvan, adres, MERSİS,
+  KVKK başvuru e-postası, KEP. Doldurulunca e-posta ile başvuru butonu açılır.
+- Animatör kaydında profil ve fotoğrafın misafirlere gösterilmesi için **açık rıza** kutusu zorunludur.
+- Metindeki saklama süreleri sunucuda otomatik uygulanır (`functions/src/index.ts`): misafir profili çıkıştan sonraki gece,
+  hikâye 24 saat, paylaşım/duyuru 12 ay, onaylanmayan animatör talebi 30 gün.
+- Firestore veritabanı oluşturulurken konum olarak **Avrupa** (ör. `eur3` / `europe-west1`) seçilmelidir; metin buna göre yazıldı.
+
+Kod dışında şirketin yapması gerekenler (hukuk danışmanıyla birlikte):
+1. VERBİS kayıt yükümlülüğünün kontrolü ve gerekiyorsa kayıt.
+2. Yurt dışındaki hizmet sağlayıcılarla (Google/Firebase, Expo, GitHub) KVKK m.9 standart sözleşmelerinin imzalanması ve
+   imzadan itibaren 5 iş günü içinde Kurum'a bildirilmesi.
+3. Animatörler (çalışanlar) için iş ilişkisine dair ayrı çalışan aydınlatma metni.
+4. Metnin yayından önce hukuk danışmanınca gözden geçirilmesi.
+
 ## Yayın düzeni — kimse bir şey kurmaz
 
 | Kim | Nasıl kullanır |

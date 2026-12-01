@@ -35,6 +35,7 @@ export default function Register() {
   const [specialties, setSpecialties] = useState(app.animator?.specialties ?? '');
   const [languages, setLanguages] = useState(app.animator?.languages ?? '');
   const [bio, setBio] = useState(app.animator?.bio ?? '');
+  const [consent, setConsent] = useState(app.animator?.consent ?? false);
 
   const days = Array.from({ length: 21 }, (_, i) => addDays(new Date(), i));
 
@@ -56,7 +57,8 @@ export default function Register() {
       finish();
     } else {
       if (!name.trim() || !staffCode.trim()) { notify(t('fillRequired')); return; }
-      await app.registerAnimator({ name: name.trim(), staffCode: staffCode.trim(), specialties, languages, bio, photoUri });
+      if (!consent) { notify(t('consentRequired')); return; }
+      await app.registerAnimator({ name: name.trim(), staffCode: staffCode.trim(), specialties, languages, bio, photoUri, consent });
       notify(t('pendingApproval'));
       finish();
     }
@@ -125,9 +127,22 @@ export default function Register() {
             <Field label={t('specialties')} value={specialties} onChangeText={setSpecialties} placeholder={t('specialtiesPh')} />
             <Field label={t('languagesSpoken')} value={languages} onChangeText={setLanguages} placeholder={t('languagesPh')} />
             <Field label={t('bio')} value={bio} onChangeText={setBio} placeholder={t('bioPh')} multiline />
+            <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: consent }} onPress={() => setConsent(!consent)}
+              style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start', padding: 14, borderRadius: R.md,
+                borderWidth: consent ? 2 : 1, borderColor: consent ? C.black : C.line, backgroundColor: consent ? C.yellowSoft : C.white }}>
+              <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.black, alignItems: 'center', justifyContent: 'center',
+                backgroundColor: consent ? C.yellow : C.white, marginTop: 1 }}>
+                {consent ? <Ionicons name="checkmark" size={16} color={C.black} /> : null}
+              </View>
+              <Txt v="small" style={{ flex: 1, color: C.black }}>{t('animatorConsent')}</Txt>
+            </Pressable>
           </>
         )}
 
+        <Txt v="small" style={{ textAlign: 'center' }}>{t('privacyNotice')}</Txt>
+        <Pressable accessibilityRole="link" onPress={() => router.push('/privacy')} style={{ alignSelf: 'center', minHeight: 32, justifyContent: 'center' }}>
+          <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.black, textDecorationLine: 'underline' }}>{t('readPrivacy')}</Text>
+        </Pressable>
         <Button title={t('createBtn')} onPress={submit} />
         <Button title={t('skip')} kind="ghost" onPress={() => router.back()} />
       </ScrollView>

@@ -3,7 +3,6 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import React from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
-import { notify } from '../../src/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar, Button, Txt } from '../../src/components/ui';
 import { fromKey } from '../../src/data/dates';
@@ -72,7 +71,7 @@ export default function Settings() {
         {hotel?.receptionPhone ? (
           <Row label={t('callReception')} chevron icon="call-outline" onPress={() => Linking.openURL(`tel:${hotel.receptionPhone}`).catch(() => undefined)} />
         ) : null}
-        <Row label={t('privacy')} chevron onPress={() => notify(t('privacy'), t('autoDeleteNote'))} />
+        <Row label={t('privacy')} chevron onPress={() => router.push('/privacy')} />
       </Group>
 
       {role ? null : <Button title={t('createProfile')} kind="outline" icon="person-add-outline" onPress={() => router.push('/register')} />}

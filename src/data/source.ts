@@ -141,7 +141,7 @@ export async function requestAnimator(hotelId: string, a: AnimatorDraft) {
     hotelId, name: a.name, staffCode: a.staffCode,
     specialties: a.specialties.split(',').map((s) => s.trim()).filter(Boolean),
     languages: a.languages.split(',').map((s) => s.trim()).filter(Boolean),
-    bio: a.bio, createdAt: serverTimestamp(),
+    bio: a.bio, consent: a.consent === true, consentAt: serverTimestamp(), createdAt: serverTimestamp(),
   });
 }
 
