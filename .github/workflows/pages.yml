@@ -31,8 +31,14 @@ jobs:
         run: npx expo export --platform web
         env:
           EXPO_BASE_URL: /${{ github.event.repository.name }}
-      - name: Uygulama içi sayfalar için yönlendirme
-        run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - name: Uygulama içi sayfalar (her adres 200 koduyla açılsın)
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+          for p in privacy welcome program feed notifications settings team profile register hotels; do
+            mkdir -p "dist/$p"
+            sed -e 's#href="manifest.json"#href="../manifest.json"#' -e 's#"icons/#"../icons/#g' dist/index.html > "dist/$p/index.html"
+          done
       - name: Yayınla (gh-pages dalı)
         uses: peaceiris/actions-gh-pages@v4
         with:
