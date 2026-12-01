@@ -23,6 +23,8 @@ type Persisted = {
   liked: Record<string, boolean>;
   seenStories: Record<string, boolean>;
   notif: { activity: boolean; daily: boolean; announcements: boolean };
+  /** Karşılama ekranında seçim yapıldı mı (profil oluştur / profilsiz devam) */
+  onboarded: boolean;
 };
 
 const DEFAULTS: Persisted = {
@@ -36,6 +38,7 @@ const DEFAULTS: Persisted = {
   liked: {},
   seenStories: {},
   notif: { activity: true, daily: true, announcements: true },
+  onboarded: false,
 };
 
 const KEY = 'arte-state-v2';
@@ -70,6 +73,7 @@ type Ctx = Persisted & {
   L: (v: LText | null | undefined) => string;
   setLang: (l: Lang) => void;
   setHotel: (id: string) => void;
+  setOnboarded: () => void;
   isReminded: (date: string, activityId: string) => boolean;
   toggleReminder: (a: ReminderTarget, date: string) => Promise<void>;
   toggleLike: (postId: string) => boolean;
@@ -177,6 +181,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     L,
     setLang: (lang) => setS((p) => ({ ...p, lang })),
     setHotel: (hotelId) => setS((p) => ({ ...p, hotelId })),
+    setOnboarded: () => setS((p) => (p.onboarded ? p : { ...p, onboarded: true })),
     isReminded: (date, id) => rKey(date, id) in s.reminders,
     toggleReminder: async (a, date) => {
       const k = rKey(date, a.id);
@@ -212,11 +217,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setS((p) => ({ ...p, notif: { ...p.notif, [k]: v } }));
     },
     registerGuest: async (g) => {
-      setS((p) => ({ ...p, role: 'guest', guest: g }));
+      setS((p) => ({ ...p, role: 'guest', guest: g, onboarded: true }));
       if (s.hotelId) await saveGuest(s.hotelId, g, pushToken.current).catch(() => undefined);
     },
     registerAnimator: async (a) => {
-      setS((p) => ({ ...p, role: 'animator', animator: a }));
+      setS((p) => ({ ...p, role: 'animator', animator: a, onboarded: true }));
       if (s.hotelId) await requestAnimator(s.hotelId, a).catch(() => undefined);
     },
     clearProfile: async () => {

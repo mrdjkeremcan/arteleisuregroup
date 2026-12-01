@@ -39,6 +39,7 @@ function Gate({ fontsLoaded }: { fontsLoaded: boolean }) {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.white } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="hotels" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="welcome" options={{ presentation: 'modal', gestureEnabled: false }} />
         <Stack.Screen name="register" options={{ presentation: 'modal' }} />
         <Stack.Screen name="profile" />
         <Stack.Screen name="team" />

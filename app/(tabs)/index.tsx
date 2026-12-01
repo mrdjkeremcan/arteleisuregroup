@@ -11,7 +11,7 @@ import { useApp } from '../../src/state/AppContext';
 import { C, F, R, S } from '../../src/theme';
 
 export default function Home() {
-  const { t, L, hotelId, setHotel, role } = useApp();
+  const { t, L, hotelId, setHotel, role, onboarded } = useApp();
   const hotels = useHotels();
   const hotel = hotels.find((h) => h.id === hotelId) ?? null;
   const key = todayKey();
@@ -72,7 +72,7 @@ export default function Home() {
           <Card>
             <Txt v="h2">{t('whichHotel')}</Txt>
             <Txt v="small" style={{ marginTop: 4, marginBottom: 14 }}>{t('whichHotelSub')}</Txt>
-            <HotelGrid hotels={hotels} onPick={(h) => setHotel(h.id)} />
+            <HotelGrid hotels={hotels} onPick={(h) => { setHotel(h.id); if (!role && !onboarded) router.push('/welcome'); }} />
           </Card>
         )}
       </View>

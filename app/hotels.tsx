@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,9 @@ import { C, S } from '../src/theme';
 
 export default function Hotels() {
   const insets = useSafeAreaInsets();
-  const { t, hotelId, setHotel } = useApp();
+  const { t, hotelId, setHotel, role, onboarded } = useApp();
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const firstTime = !role && !onboarded && from !== 'register';
   const hotels = useHotels();
   return (
     <View style={{ flex: 1, backgroundColor: C.white }}>
@@ -24,7 +26,8 @@ export default function Hotels() {
         <HotelGrid hotels={hotels} selected={hotelId} onPick={(h) => setHotel(h.id)} />
       </ScrollView>
       <View style={{ padding: S.xl, paddingBottom: insets.bottom + S.lg, borderTopWidth: 1, borderTopColor: C.line }}>
-        <Button title={t('done')} kind="dark" disabled={!hotelId} onPress={() => router.back()} />
+        <Button title={t('done')} kind="dark" disabled={!hotelId}
+          onPress={() => (firstTime ? router.replace('/welcome') : router.back())} />
       </View>
     </View>
   );

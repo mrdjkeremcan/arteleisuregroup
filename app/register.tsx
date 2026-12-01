@@ -18,11 +18,11 @@ type Role = 'guest' | 'animator';
 
 export default function Register() {
   const insets = useSafeAreaInsets();
-  const { edit } = useLocalSearchParams<{ edit?: string }>();
+  const { edit, role: roleParam } = useLocalSearchParams<{ edit?: string; role?: string }>();
   const app = useApp();
   const { t, lang, hotelId } = app;
   const hotel = useHotels().find((h) => h.id === hotelId);
-  const [role, setRole] = useState<Role>(app.role ?? 'guest');
+  const [role, setRole] = useState<Role>(app.role ?? (roleParam === 'animator' ? 'animator' : 'guest'));
 
   // misafir
   const [name, setName] = useState(app.guest?.name ?? app.animator?.name ?? '');
@@ -50,7 +50,7 @@ export default function Register() {
   };
 
   const submit = async () => {
-    if (!hotelId) { router.push('/hotels'); return; }
+    if (!hotelId) { router.push({ pathname: '/hotels', params: { from: 'register' } }); return; }
     if (role === 'guest') {
       if (!room.trim()) { notify(t('fillRequired')); return; }
       await app.registerGuest({ name: name.trim(), room: room.trim(), country: country.trim(), checkout });
@@ -75,7 +75,7 @@ export default function Register() {
         <Segmented value={role} onChange={setRole}
           options={[{ key: 'guest', label: t('guestRole') }, { key: 'animator', label: t('animatorRole') }]} />
 
-        <Pressable onPress={() => router.push('/hotels')}
+        <Pressable onPress={() => router.push({ pathname: '/hotels', params: { from: 'register' } })}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: R.md, backgroundColor: C.black }}>
           <Ionicons name="business-outline" size={18} color={C.yellow} />
           <Text style={{ flex: 1, fontFamily: F.semi, fontSize: 15, color: C.white }}>{hotel?.name ?? t('chooseHotel')}</Text>
@@ -144,7 +144,10 @@ export default function Register() {
           <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.black, textDecorationLine: 'underline' }}>{t('readPrivacy')}</Text>
         </Pressable>
         <Button title={t('createBtn')} onPress={submit} />
-        <Button title={t('skip')} kind="ghost" onPress={() => router.back()} />
+        {app.role ? null : (
+          <Button title={t('continueWithout')} kind="outline" icon="arrow-forward"
+            onPress={() => { app.setOnboarded(); if (router.canGoBack()) router.back(); else router.replace('/'); }} />
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
