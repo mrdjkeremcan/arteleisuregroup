@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "ARTE",
+    "slug": "arte-leisure",
+    "scheme": "arte",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.arteleisure.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Animatör profil fotoğrafı seçmek için galerinize erişim gerekir."
+      }
+    },
+    "android": {
+      "package": "com.arteleisure.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F5C400"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#111111"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#F5C400"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Animatör profil fotoğrafı seçmek için galerinize erişim gerekir."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

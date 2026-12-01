@@ -1,0 +1,21 @@
+# iOS ve Android uygulaması: GitHub'da "Run workflow" ile bulutta (EAS) derlenir ve mağazalara gönderilir.
+name: Mobil uygulama
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm install --no-audit --no-fund --loglevel=error
+      - run: npx expo install --fix
+      - run: eas build --platform all --profile production --non-interactive --no-wait --auto-submit

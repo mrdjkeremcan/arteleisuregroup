@@ -1,0 +1,87 @@
+rules_version = '2';
+
+// Roller
+//  - Ana yönetici (en fazla 2 kişi): config/masters.uids listesinde
+//  - Otel yöneticisi: hotels/{hotelId}/admins/{uid} belgesi olan kişi — sadece kendi otelini yönetir
+//  - Animatör: hotels/{hotelId}/animators/{uid} — kendi profilini ve kendi gönderilerini düzenler
+//  - Misafir: guests/{uid} — sadece kendi kaydını görür; çıkıştan sonra sunucu siler
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMaster() {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/config/masters).data.uids;
+    }
+    function isHotelAdmin(h) {
+      return signedIn() && exists(/databases/$(database)/documents/hotels/$(h)/admins/$(request.auth.uid));
+    }
+    function canManage(h) { return isMaster() || isHotelAdmin(h); }
+    function isAnimatorOf(h) {
+      return signedIn() && exists(/databases/$(database)/documents/hotels/$(h)/animators/$(request.auth.uid));
+    }
+
+    // Ana yöneticiler: listede 1 veya 2 kişi olabilir, fazlası reddedilir.
+    match /config/masters {
+      allow read: if signedIn();
+      allow write: if isMaster()
+        && request.resource.data.uids is list
+        && request.resource.data.uids.size() >= 1
+        && request.resource.data.uids.size() <= 2;
+    }
+
+    match /hotels/{h} {
+      allow read: if true;
+      allow write: if isMaster();
+
+      match /admins/{uid} {
+        allow read: if canManage(h) || (signedIn() && request.auth.uid == uid);
+        allow write: if isMaster();
+      }
+      match /private/{doc} {           // personel kodu vb.
+        allow read, write: if canManage(h);
+      }
+      match /days/{day} {
+        allow read: if true;
+        allow write: if canManage(h);
+      }
+      match /stories/{id} {
+        allow read: if true;
+        allow write: if canManage(h);
+      }
+      match /announcements/{id} {
+        allow read: if true;
+        allow write: if canManage(h);
+      }
+      match /animators/{uid} {
+        allow read: if true;
+        allow create, delete: if canManage(h);
+        allow update: if canManage(h)
+          || (signedIn() && request.auth.uid == uid
+              && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['active', 'hotelId']));
+      }
+      match /posts/{id} {
+        allow read: if true;
+        allow create: if canManage(h) || (isAnimatorOf(h) && request.resource.data.animatorId == request.auth.uid);
+        allow delete: if canManage(h) || (isAnimatorOf(h) && resource.data.animatorId == request.auth.uid);
+        // misafirler yalnızca beğeni sayısını değiştirebilir
+        allow update: if canManage(h)
+          || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']));
+      }
+    }
+
+    match /guests/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read, delete: if isMaster() || isHotelAdmin(resource.data.hotelId);
+    }
+
+    match /devices/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /animatorRequests/{uid} {
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow read: if (signedIn() && request.auth.uid == uid) || isMaster() || isHotelAdmin(resource.data.hotelId);
+      allow delete: if isMaster() || isHotelAdmin(resource.data.hotelId);
+    }
+  }
+}
